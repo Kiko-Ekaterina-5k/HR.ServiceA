@@ -20,6 +20,8 @@ public class EmployeesController : ControllerBase
         {
             Id = 1,
             FullName = "Иванов Иван",
+            Position = "бухгалтер",
+            Region = "Москва",
             ExperienceMonths = 5,
             Salary = 70000,
             HasPromotionLast18Months = false,
@@ -43,8 +45,6 @@ public class EmployeesController : ControllerBase
     /// <summary>
     /// Получает полный список сотрудников.
     /// </summary>
-    /// <returns>Список сотрудников.</returns>
-    /// <response code="200">Список сотрудников успешно получен.</response>
     [HttpGet]
     [ProducesResponseType(typeof(List<Employee>), StatusCodes.Status200OK)]
     public ActionResult<List<Employee>> GetAll()
@@ -55,9 +55,6 @@ public class EmployeesController : ControllerBase
     /// <summary>
     /// Добавляет нового сотрудника в систему.
     /// </summary>
-    /// <param name="employee">Данные нового сотрудника.</param>
-    /// <returns>Добавленный сотрудник с присвоенным идентификатором.</returns>
-    /// <response code="200">Сотрудник успешно добавлен.</response>
     [HttpPost]
     [ProducesResponseType(typeof(Employee), StatusCodes.Status200OK)]
     public ActionResult<Employee> Add([FromBody] Employee employee)
@@ -68,16 +65,19 @@ public class EmployeesController : ControllerBase
     }
 
     /// <summary>
-    /// Рассчитывает риск увольнения сотрудника.
+    /// Рассчитывает риск увольнения сотрудника
+    /// с учётом рыночной зарплаты по должности и региону.
     /// </summary>
-    /// <param name="employee">Данные сотрудника для анализа.</param>
-    /// <returns>Оценка риска, уровень риска и рекомендация.</returns>
-    /// <response code="200">Прогноз успешно рассчитан.</response>
     [HttpPost("forecast")]
     [ProducesResponseType(typeof(RiskForecastResponse), StatusCodes.Status200OK)]
-    public ActionResult<RiskForecastResponse> Forecast([FromBody] Employee employee)
+    public async Task<ActionResult<RiskForecastResponse>> Forecast(
+        [FromBody] Employee employee,
+        CancellationToken cancellationToken)
     {
-        var result = _riskService.CalculateRisk(employee);
+        var result = await _riskService.CalculateRiskAsync(
+            employee,
+            cancellationToken);
+
         return Ok(result);
     }
 }

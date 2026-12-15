@@ -19,7 +19,17 @@ public class Employee
     public string FullName { get; set; } = string.Empty;
 
     /// <summary>
-    /// Продолжительность трудового стажа сотрудника в месяцах.
+    /// Должность сотрудника.
+    /// </summary>
+    public string Position { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Регион работы сотрудника.
+    /// </summary>
+    public string Region { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Продолжительность трудового стажа в месяцах.
     /// </summary>
     public int ExperienceMonths { get; set; }
 
